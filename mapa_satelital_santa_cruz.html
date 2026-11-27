@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_1e02ba5f2fd4ae1ed76e63daa7eb9418 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+<div style="position:fixed; top:15px; right:15px; z-index:9999; background:#ffffff; 
+     padding:10px 15px; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.2);
+     font-family:Arial; font-size:12px; color:#333;">
+    <strong>📅 Actualizado:</strong><br>
+    27 de November de 2026 | 02:40:24
+</div>
+    
+<div style="position:fixed; bottom:30px; right:15px; z-index:9999; background:#ffffff; 
+     padding:15px 20px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.3);
+     font-family:Arial; font-size:13px; line-height:1.8;">
+    <h4 style="margin:0 0 10px 0; color:#333; border-bottom:1px solid #ddd; padding-bottom:5px;">
+        📋 Leyenda
+    </h4>
+    <p style="margin:5px 0;">
+        <span style="display:inline-block; width:18px; height:18px; background:#d32f2f; 
+              border-radius:50%; margin-right:10px; text-align:center; line-height:18px; 
+              color:white; font-size:11px;">🏭</span>
+        Plantas de Almacenamiento
+    </p>
+    <p style="margin:5px 0;">
+        <span style="display:inline-block; width:18px; height:18px; background:#1976d2; 
+              border-radius:50%; margin-right:10px; text-align:center; line-height:18px; 
+              color:white; font-size:11px;">🏠</span>
+        Zonas de Consumo
+    </p>
+    <p style="margin:5px 0;">
+        <span style="display:inline-block; width:22px; height:4px; background:#00e676; 
+              margin-right:10px; vertical-align:middle; border-radius:2px;"></span>
+        Rutas — Clic para ver tiempos
+    </p>
+    <p style="margin:8px 0 0 0; font-size:11px; color:#666; font-style:italic;">
+        ⏱️ Despacho + Viaje = Tiempo Total
+    </p>
+</div>
+    
+            <div class="folium-map" id="map_1e02ba5f2fd4ae1ed76e63daa7eb9418" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_1e02ba5f2fd4ae1ed76e63daa7eb9418 = L.map(
+                "map_1e02ba5f2fd4ae1ed76e63daa7eb9418",
+                {
+                    center: [-17.7833, -63.1822],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+  "name": "\ud83c\udf0d Vista Satelital",
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_3d671a5a83d9ae97fd553757bd8c57e3 = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=s\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Imagen Satelital \u00a9 Google",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3d671a5a83d9ae97fd553757bd8c57e3.addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var tile_layer_9e686da1afc59b78e15446af7395123d = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=y\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Imagen Satelital \u00a9 Google + Etiquetas",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9e686da1afc59b78e15446af7395123d.addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var tile_layer_0f0c0fbf278e3f608519c058a72031b1 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0f0c0fbf278e3f608519c058a72031b1.addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var marker_e32614a51cf2dd17f9f2dbfa6076bffd = L.marker(
+                [-17.75, -63.17],
+                {
+}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var icon_9289569f491183a0838f0be65071702c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_40247955618a48fc375fa040643902e9 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_ef8534178f8ab60391501528e210ac36 = $(`<div id="html_ef8534178f8ab60391501528e210ac36" style="width: 100.0%; height: 100.0%;">     <div style="min-width:300px; font-family:Arial; font-size:13px;">         <h3 style="color:#d32f2f; margin:0 0 10px 0; border-bottom:2px solid #d32f2f; padding-bottom:6px;">             🏭 Planicie Norte         </h3>         <p><strong>📝 Descripción:</strong><br>Planta de almacenamiento y regulación</p>         <p><strong>📍 Ubicación:</strong><br>Zona Norte, Santa Cruz</p>         <p><strong>📦 Capacidad:</strong><br>150,000 m³/mes</p>         <p style="background:#fef3c7; padding:6px; border-radius:4px;">             <strong>⏱️ Tiempo de despacho:</strong> 15 min         </p>         <p><strong>🌐 Coordenadas:</strong><br>-17.75000, -63.17000</p>         <p style="color:#666; font-size:11px; margin-top:10px; border-top:1px solid #eee; padding-top:5px;">             📅 Actualizado: 27 de November de 2026 | 02:40:24         </p>     </div>     </div>`)[0];
+                popup_40247955618a48fc375fa040643902e9.setContent(html_ef8534178f8ab60391501528e210ac36);
+            
+        
+
+        marker_e32614a51cf2dd17f9f2dbfa6076bffd.bindPopup(popup_40247955618a48fc375fa040643902e9)
+        ;
+
+        
+    
+    
+            marker_e32614a51cf2dd17f9f2dbfa6076bffd.bindTooltip(
+                `<div>
+                     🏭 Planicie Norte
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e32614a51cf2dd17f9f2dbfa6076bffd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e32614a51cf2dd17f9f2dbfa6076bffd.setIcon(icon_9289569f491183a0838f0be65071702c);
+            
+    
+            var marker_56fe24cf10f4515dabdf286cfdcddabf = L.marker(
+                [-17.83, -63.185],
+                {
+}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var icon_dce775ffc9658aa9021a2f5208127a63 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2059195d29f68fd82b90ca97963721e8 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_24d4025574ca5eb9be478660ce167160 = $(`<div id="html_24d4025574ca5eb9be478660ce167160" style="width: 100.0%; height: 100.0%;">     <div style="min-width:300px; font-family:Arial; font-size:13px;">         <h3 style="color:#d32f2f; margin:0 0 10px 0; border-bottom:2px solid #d32f2f; padding-bottom:6px;">             🏭 Planicie Sur         </h3>         <p><strong>📝 Descripción:</strong><br>Planta principal de almacenamiento</p>         <p><strong>📍 Ubicación:</strong><br>Zona Sur, Santa Cruz</p>         <p><strong>📦 Capacidad:</strong><br>200,000 m³/mes</p>         <p style="background:#fef3c7; padding:6px; border-radius:4px;">             <strong>⏱️ Tiempo de despacho:</strong> 10 min         </p>         <p><strong>🌐 Coordenadas:</strong><br>-17.83000, -63.18500</p>         <p style="color:#666; font-size:11px; margin-top:10px; border-top:1px solid #eee; padding-top:5px;">             📅 Actualizado: 27 de November de 2026 | 02:40:24         </p>     </div>     </div>`)[0];
+                popup_2059195d29f68fd82b90ca97963721e8.setContent(html_24d4025574ca5eb9be478660ce167160);
+            
+        
+
+        marker_56fe24cf10f4515dabdf286cfdcddabf.bindPopup(popup_2059195d29f68fd82b90ca97963721e8)
+        ;
+
+        
+    
+    
+            marker_56fe24cf10f4515dabdf286cfdcddabf.bindTooltip(
+                `<div>
+                     🏭 Planicie Sur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_56fe24cf10f4515dabdf286cfdcddabf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_56fe24cf10f4515dabdf286cfdcddabf.setIcon(icon_dce775ffc9658aa9021a2f5208127a63);
+            
+    
+            var marker_30e09071b5aefff0bd5eae8a71bb44ec = L.marker(
+                [-17.79, -63.25],
+                {
+}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var icon_d4ffc18e881553759d5d48d2ebfdfadf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_37784ba7271b7ea17d939692ba1c1d9e = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_e7382460abd7af07d58d26badee16830 = $(`<div id="html_e7382460abd7af07d58d26badee16830" style="width: 100.0%; height: 100.0%;">     <div style="min-width:300px; font-family:Arial; font-size:13px;">         <h3 style="color:#d32f2f; margin:0 0 10px 0; border-bottom:2px solid #d32f2f; padding-bottom:6px;">             🏭 Carretera a Cochabamba         </h3>         <p><strong>📝 Descripción:</strong><br>Punto de ingreso desde gasoducto nacional</p>         <p><strong>📍 Ubicación:</strong><br>Carretera a Cochabamba, Km 8</p>         <p><strong>📦 Capacidad:</strong><br>100,000 m³/mes</p>         <p style="background:#fef3c7; padding:6px; border-radius:4px;">             <strong>⏱️ Tiempo de despacho:</strong> 20 min         </p>         <p><strong>🌐 Coordenadas:</strong><br>-17.79000, -63.25000</p>         <p style="color:#666; font-size:11px; margin-top:10px; border-top:1px solid #eee; padding-top:5px;">             📅 Actualizado: 27 de November de 2026 | 02:40:24         </p>     </div>     </div>`)[0];
+                popup_37784ba7271b7ea17d939692ba1c1d9e.setContent(html_e7382460abd7af07d58d26badee16830);
+            
+        
+
+        marker_30e09071b5aefff0bd5eae8a71bb44ec.bindPopup(popup_37784ba7271b7ea17d939692ba1c1d9e)
+        ;
+
+        
+    
+    
+            marker_30e09071b5aefff0bd5eae8a71bb44ec.bindTooltip(
+                `<div>
+                     🏭 Carretera a Cochabamba
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_30e09071b5aefff0bd5eae8a71bb44ec.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_30e09071b5aefff0bd5eae8a71bb44ec.setIcon(icon_d4ffc18e881553759d5d48d2ebfdfadf);
+            
+    
+            var marker_df3ef3adb0b9946bb13a6e7ebe95373e = L.marker(
+                [-17.76, -63.175],
+                {
+}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var icon_36d784aa573519cc610445b34937dabf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a700fc5c494f2d43559104242a973ca9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a1bcd79f90e25ce8505330389bcd1cac = $(`<div id="html_a1bcd79f90e25ce8505330389bcd1cac" style="width: 100.0%; height: 100.0%;">     <div style="min-width:280px; font-family:Arial; font-size:13px;">         <h3 style="color:#1976d2; margin:0 0 10px 0; border-bottom:2px solid #1976d2; padding-bottom:6px;">             🏠 Zona Norte         </h3>         <p><strong>📝 Sectores:</strong><br>Equipetrol, Urbarí, San Julián</p>         <p><strong>🔥 Demanda de gas:</strong><br>120,000 m³/mes</p>         <p><strong>🌐 Coordenadas:</strong><br>-17.76000, -63.17500</p>         <p style="color:#666; font-size:11px; margin-top:10px; border-top:1px solid #eee; padding-top:5px;">             📅 Actualizado: 27 de November de 2026 | 02:40:24         </p>     </div>     </div>`)[0];
+                popup_a700fc5c494f2d43559104242a973ca9.setContent(html_a1bcd79f90e25ce8505330389bcd1cac);
+            
+        
+
+        marker_df3ef3adb0b9946bb13a6e7ebe95373e.bindPopup(popup_a700fc5c494f2d43559104242a973ca9)
+        ;
+
+        
+    
+    
+            marker_df3ef3adb0b9946bb13a6e7ebe95373e.bindTooltip(
+                `<div>
+                     🏠 Zona Norte
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_df3ef3adb0b9946bb13a6e7ebe95373e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_df3ef3adb0b9946bb13a6e7ebe95373e.setIcon(icon_36d784aa573519cc610445b34937dabf);
+            
+    
+            var marker_4a089cfce4b66d900e69731a43f685db = L.marker(
+                [-17.7833, -63.1822],
+                {
+}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var icon_e02aa23e877b779532d6755e3d4a6a04 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ce7040a0939bc95004739877158f4eb0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1b7abe44e8f34b44eb532957598a9044 = $(`<div id="html_1b7abe44e8f34b44eb532957598a9044" style="width: 100.0%; height: 100.0%;">     <div style="min-width:280px; font-family:Arial; font-size:13px;">         <h3 style="color:#1976d2; margin:0 0 10px 0; border-bottom:2px solid #1976d2; padding-bottom:6px;">             🏠 Zona Centro         </h3>         <p><strong>📝 Sectores:</strong><br>Centro comercial e histórico</p>         <p><strong>🔥 Demanda de gas:</strong><br>180,000 m³/mes</p>         <p><strong>🌐 Coordenadas:</strong><br>-17.78330, -63.18220</p>         <p style="color:#666; font-size:11px; margin-top:10px; border-top:1px solid #eee; padding-top:5px;">             📅 Actualizado: 27 de November de 2026 | 02:40:24         </p>     </div>     </div>`)[0];
+                popup_ce7040a0939bc95004739877158f4eb0.setContent(html_1b7abe44e8f34b44eb532957598a9044);
+            
+        
+
+        marker_4a089cfce4b66d900e69731a43f685db.bindPopup(popup_ce7040a0939bc95004739877158f4eb0)
+        ;
+
+        
+    
+    
+            marker_4a089cfce4b66d900e69731a43f685db.bindTooltip(
+                `<div>
+                     🏠 Zona Centro
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4a089cfce4b66d900e69731a43f685db.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4a089cfce4b66d900e69731a43f685db.setIcon(icon_e02aa23e877b779532d6755e3d4a6a04);
+            
+    
+            var marker_e612a2ff07aed013efc30b1812f6fa4b = L.marker(
+                [-17.82, -63.18],
+                {
+}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var icon_82f53c687a69b1c2e6a1783ee7096611 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6a6357ea8e204ca030b0a53dbb56d51b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8283527ae292cd22aaabc34984c10151 = $(`<div id="html_8283527ae292cd22aaabc34984c10151" style="width: 100.0%; height: 100.0%;">     <div style="min-width:280px; font-family:Arial; font-size:13px;">         <h3 style="color:#1976d2; margin:0 0 10px 0; border-bottom:2px solid #1976d2; padding-bottom:6px;">             🏠 Zona Sur         </h3>         <p><strong>📝 Sectores:</strong><br>Villa Dolores, 27 de Mayo, El Paraíso</p>         <p><strong>🔥 Demanda de gas:</strong><br>90,000 m³/mes</p>         <p><strong>🌐 Coordenadas:</strong><br>-17.82000, -63.18000</p>         <p style="color:#666; font-size:11px; margin-top:10px; border-top:1px solid #eee; padding-top:5px;">             📅 Actualizado: 27 de November de 2026 | 02:40:24         </p>     </div>     </div>`)[0];
+                popup_6a6357ea8e204ca030b0a53dbb56d51b.setContent(html_8283527ae292cd22aaabc34984c10151);
+            
+        
+
+        marker_e612a2ff07aed013efc30b1812f6fa4b.bindPopup(popup_6a6357ea8e204ca030b0a53dbb56d51b)
+        ;
+
+        
+    
+    
+            marker_e612a2ff07aed013efc30b1812f6fa4b.bindTooltip(
+                `<div>
+                     🏠 Zona Sur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e612a2ff07aed013efc30b1812f6fa4b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e612a2ff07aed013efc30b1812f6fa4b.setIcon(icon_82f53c687a69b1c2e6a1783ee7096611);
+            
+    
+            var marker_37c940d92a590073863d1b55ef9566a0 = L.marker(
+                [-17.79, -63.15],
+                {
+}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+            var icon_7009c2c3c300bf0a58e0b9ad2f492f45 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ccf601a5fbdad3ff9d222f5029ffc171 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_98b3af17e3969cf4b20c8df0130d4259 = $(`<div id="html_98b3af17e3969cf4b20c8df0130d4259" style="width: 100.0%; height: 100.0%;">     <div style="min-width:280px; font-family:Arial; font-size:13px;">         <h3 style="color:#1976d2; margin:0 0 10px 0; border-bottom:2px solid #1976d2; padding-bottom:6px;">             🏠 Zona Este         </h3>         <p><strong>📝 Sectores:</strong><br>La Ramada, San Antonio, Los Álamos</p>         <p><strong>🔥 Demanda de gas:</strong><br>60,000 m³/mes</p>         <p><strong>🌐 Coordenadas:</strong><br>-17.79000, -63.15000</p>         <p style="color:#666; font-size:11px; margin-top:10px; border-top:1px solid #eee; padding-top:5px;">             📅 Actualizado: 27 de November de 2026 | 02:40:24         </p>     </div>     </div>`)[0];
+                popup_ccf601a5fbdad3ff9d222f5029ffc171.setContent(html_98b3af17e3969cf4b20c8df0130d4259);
+            
+        
+
+        marker_37c940d92a590073863d1b55ef9566a0.bindPopup(popup_ccf601a5fbdad3ff9d222f5029ffc171)
+        ;
+
+        
+    
+    
+            marker_37c940d92a590073863d1b55ef9566a0.bindTooltip(
+                `<div>
+                     🏠 Zona Este
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_37c940d92a590073863d1b55ef9566a0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_37c940d92a590073863d1b55ef9566a0.setIcon(icon_7009c2c3c300bf0a58e0b9ad2f492f45);
+            
+    
+            var poly_line_628c974905e4a5f0e4b5c4adabf0ac76 = L.polyline(
+                [[-17.75, -63.17], [-17.76, -63.175]],
+                {"bubblingMouseEvents": true, "color": "#00e676", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00e676", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 6.6}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+        var popup_c85883bb25c8aa5f3234709f967256ad = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4c4b1f129150efd14496ca9a69a25a09 = $(`<div id="html_4c4b1f129150efd14496ca9a69a25a09" style="width: 100.0%; height: 100.0%;">         <strong>🚚 Ruta: Planicie Norte → Zona Norte</strong><br>         <strong>📦 Volumen:</strong> 90,000 m³/mes<br>         <strong>🏭 Tiempo de despacho:</strong> 15 min<br>         <strong>🛣️ Tiempo de entrega:</strong> 8 min<br>         <strong>⏱️ Tiempo total:</strong> ~23 minutos         </div>`)[0];
+                popup_c85883bb25c8aa5f3234709f967256ad.setContent(html_4c4b1f129150efd14496ca9a69a25a09);
+            
+        
+
+        poly_line_628c974905e4a5f0e4b5c4adabf0ac76.bindPopup(popup_c85883bb25c8aa5f3234709f967256ad)
+        ;
+
+        
+    
+    
+            poly_line_628c974905e4a5f0e4b5c4adabf0ac76.bindTooltip(
+                `<div>
+                     → 8 min | 90,000 m³
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_fb059a357ed576971ab3a0ec86fdab7a = L.polyline(
+                [[-17.75, -63.17], [-17.7833, -63.1822]],
+                {"bubblingMouseEvents": true, "color": "#00e676", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00e676", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 5.4}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+        var popup_d5bb4aee224c2b46508598e9ea60741e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6336f0f3273ed2fa1c254a33b0df1ec9 = $(`<div id="html_6336f0f3273ed2fa1c254a33b0df1ec9" style="width: 100.0%; height: 100.0%;">         <strong>🚚 Ruta: Planicie Norte → Zona Centro</strong><br>         <strong>📦 Volumen:</strong> 60,000 m³/mes<br>         <strong>🏭 Tiempo de despacho:</strong> 15 min<br>         <strong>🛣️ Tiempo de entrega:</strong> 12 min<br>         <strong>⏱️ Tiempo total:</strong> ~27 minutos         </div>`)[0];
+                popup_d5bb4aee224c2b46508598e9ea60741e.setContent(html_6336f0f3273ed2fa1c254a33b0df1ec9);
+            
+        
+
+        poly_line_fb059a357ed576971ab3a0ec86fdab7a.bindPopup(popup_d5bb4aee224c2b46508598e9ea60741e)
+        ;
+
+        
+    
+    
+            poly_line_fb059a357ed576971ab3a0ec86fdab7a.bindTooltip(
+                `<div>
+                     → 12 min | 60,000 m³
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_32f1f7f40ffe2ed240dbb6ceb7801df7 = L.polyline(
+                [[-17.83, -63.185], [-17.7833, -63.1822]],
+                {"bubblingMouseEvents": true, "color": "#00e676", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00e676", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 7.8}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+        var popup_7a2de71b2f8096f467a99c637d6305e4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a020dc36631de3a85544347d96acc2c9 = $(`<div id="html_a020dc36631de3a85544347d96acc2c9" style="width: 100.0%; height: 100.0%;">         <strong>🚚 Ruta: Planicie Sur → Zona Centro</strong><br>         <strong>📦 Volumen:</strong> 120,000 m³/mes<br>         <strong>🏭 Tiempo de despacho:</strong> 10 min<br>         <strong>🛣️ Tiempo de entrega:</strong> 10 min<br>         <strong>⏱️ Tiempo total:</strong> ~20 minutos         </div>`)[0];
+                popup_7a2de71b2f8096f467a99c637d6305e4.setContent(html_a020dc36631de3a85544347d96acc2c9);
+            
+        
+
+        poly_line_32f1f7f40ffe2ed240dbb6ceb7801df7.bindPopup(popup_7a2de71b2f8096f467a99c637d6305e4)
+        ;
+
+        
+    
+    
+            poly_line_32f1f7f40ffe2ed240dbb6ceb7801df7.bindTooltip(
+                `<div>
+                     → 10 min | 120,000 m³
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4c57d4eacea40d07b1f0ce7e94269f91 = L.polyline(
+                [[-17.83, -63.185], [-17.82, -63.18]],
+                {"bubblingMouseEvents": true, "color": "#00e676", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00e676", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 6.2}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+        var popup_2d1be016ab50562baaadfa781c1cc293 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_619ce20bbcf6cdb15b0e0ae8945449c8 = $(`<div id="html_619ce20bbcf6cdb15b0e0ae8945449c8" style="width: 100.0%; height: 100.0%;">         <strong>🚚 Ruta: Planicie Sur → Zona Sur</strong><br>         <strong>📦 Volumen:</strong> 80,000 m³/mes<br>         <strong>🏭 Tiempo de despacho:</strong> 10 min<br>         <strong>🛣️ Tiempo de entrega:</strong> 6 min<br>         <strong>⏱️ Tiempo total:</strong> ~16 minutos         </div>`)[0];
+                popup_2d1be016ab50562baaadfa781c1cc293.setContent(html_619ce20bbcf6cdb15b0e0ae8945449c8);
+            
+        
+
+        poly_line_4c57d4eacea40d07b1f0ce7e94269f91.bindPopup(popup_2d1be016ab50562baaadfa781c1cc293)
+        ;
+
+        
+    
+    
+            poly_line_4c57d4eacea40d07b1f0ce7e94269f91.bindTooltip(
+                `<div>
+                     → 6 min | 80,000 m³
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_541e24cf68fa4c68cdcd7f4920b3b751 = L.polyline(
+                [[-17.79, -63.25], [-17.76, -63.175]],
+                {"bubblingMouseEvents": true, "color": "#00e676", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00e676", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4.2}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+        var popup_dcc809a3d8c0e1c09ab157424be53354 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_749eacaf931ffaef17bb669e36448357 = $(`<div id="html_749eacaf931ffaef17bb669e36448357" style="width: 100.0%; height: 100.0%;">         <strong>🚚 Ruta: Carretera a Cochabamba → Zona Norte</strong><br>         <strong>📦 Volumen:</strong> 30,000 m³/mes<br>         <strong>🏭 Tiempo de despacho:</strong> 20 min<br>         <strong>🛣️ Tiempo de entrega:</strong> 25 min<br>         <strong>⏱️ Tiempo total:</strong> ~45 minutos         </div>`)[0];
+                popup_dcc809a3d8c0e1c09ab157424be53354.setContent(html_749eacaf931ffaef17bb669e36448357);
+            
+        
+
+        poly_line_541e24cf68fa4c68cdcd7f4920b3b751.bindPopup(popup_dcc809a3d8c0e1c09ab157424be53354)
+        ;
+
+        
+    
+    
+            poly_line_541e24cf68fa4c68cdcd7f4920b3b751.bindTooltip(
+                `<div>
+                     → 25 min | 30,000 m³
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6edfb60203bb778f1bace449d3a77775 = L.polyline(
+                [[-17.79, -63.25], [-17.82, -63.18]],
+                {"bubblingMouseEvents": true, "color": "#00e676", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00e676", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.4}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+        var popup_bcb0a0ad4c7cf78789954833f1d04382 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3b5dec1a9d1508c19f0c70f2209e0698 = $(`<div id="html_3b5dec1a9d1508c19f0c70f2209e0698" style="width: 100.0%; height: 100.0%;">         <strong>🚚 Ruta: Carretera a Cochabamba → Zona Sur</strong><br>         <strong>📦 Volumen:</strong> 10,000 m³/mes<br>         <strong>🏭 Tiempo de despacho:</strong> 20 min<br>         <strong>🛣️ Tiempo de entrega:</strong> 18 min<br>         <strong>⏱️ Tiempo total:</strong> ~38 minutos         </div>`)[0];
+                popup_bcb0a0ad4c7cf78789954833f1d04382.setContent(html_3b5dec1a9d1508c19f0c70f2209e0698);
+            
+        
+
+        poly_line_6edfb60203bb778f1bace449d3a77775.bindPopup(popup_bcb0a0ad4c7cf78789954833f1d04382)
+        ;
+
+        
+    
+    
+            poly_line_6edfb60203bb778f1bace449d3a77775.bindTooltip(
+                `<div>
+                     → 18 min | 10,000 m³
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_898f3fc9d597ac346ac73dc386e34d9f = L.polyline(
+                [[-17.79, -63.25], [-17.79, -63.15]],
+                {"bubblingMouseEvents": true, "color": "#00e676", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00e676", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 5.4}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+        
+    
+        var popup_f09f1d07c443e7b41d7625e7c6e3cc6d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_edf33887b70f31468a94e37bd910c3a9 = $(`<div id="html_edf33887b70f31468a94e37bd910c3a9" style="width: 100.0%; height: 100.0%;">         <strong>🚚 Ruta: Carretera a Cochabamba → Zona Este</strong><br>         <strong>📦 Volumen:</strong> 60,000 m³/mes<br>         <strong>🏭 Tiempo de despacho:</strong> 20 min<br>         <strong>🛣️ Tiempo de entrega:</strong> 22 min<br>         <strong>⏱️ Tiempo total:</strong> ~42 minutos         </div>`)[0];
+                popup_f09f1d07c443e7b41d7625e7c6e3cc6d.setContent(html_edf33887b70f31468a94e37bd910c3a9);
+            
+        
+
+        poly_line_898f3fc9d597ac346ac73dc386e34d9f.bindPopup(popup_f09f1d07c443e7b41d7625e7c6e3cc6d)
+        ;
+
+        
+    
+    
+            poly_line_898f3fc9d597ac346ac73dc386e34d9f.bindTooltip(
+                `<div>
+                     → 22 min | 60,000 m³
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_02d2d5c5f1b4fca9ebcf5a3c04853769_layers = {
+                base_layers : {
+                    "https://mt1.google.com/vt/lyrs=s\u0026x={x}\u0026y={y}\u0026z={z}" : tile_layer_3d671a5a83d9ae97fd553757bd8c57e3,
+                    "\ud83c\udf0d Sat\u00e9lite + Calles" : tile_layer_9e686da1afc59b78e15446af7395123d,
+                    "\ud83d\uddfa\ufe0f Mapa de Calles" : tile_layer_0f0c0fbf278e3f608519c058a72031b1,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_02d2d5c5f1b4fca9ebcf5a3c04853769 = L.control.layers(
+                layer_control_02d2d5c5f1b4fca9ebcf5a3c04853769_layers.base_layers,
+                layer_control_02d2d5c5f1b4fca9ebcf5a3c04853769_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_1e02ba5f2fd4ae1ed76e63daa7eb9418);
+
+        
+</script>
+</html>
